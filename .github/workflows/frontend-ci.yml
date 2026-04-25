@@ -1,18 +1,10 @@
-# ============================================
-# CI/CD — SchoolMS Frontend
-# Valida que el HTML y JS no tengan errores
-# ============================================
 name: 🌸 Frontend CI
 
 on:
   push:
     branches: [ main, develop ]
-    paths:
-      - 'frontend/**'
   pull_request:
     branches: [ main ]
-    paths:
-      - 'frontend/**'
 
 jobs:
 
@@ -21,32 +13,27 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Descargar el código
       - name: 📥 Checkout código
         uses: actions/checkout@v4
 
-      # 2. Configurar Node.js para herramientas de validación
       - name: 🟢 Configurar Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      # 3. Instalar validador de HTML
       - name: 📦 Instalar html-validate
         run: npm install -g html-validate
 
-      # 4. Validar HTML
       - name: 🔍 Validar index.html
-        run: html-validate frontend/index.html
+        run: html-validate index.html
         continue-on-error: true
 
-      # 5. Verificar que los archivos existen
       - name: 📁 Verificar estructura de archivos
         run: |
           echo "Verificando estructura del frontend..."
-          test -f frontend/index.html    && echo "✅ index.html existe"    || echo "❌ index.html NO existe"
-          test -f frontend/css/styles.css && echo "✅ styles.css existe"  || echo "❌ styles.css NO existe"
-          test -f frontend/js/app.js     && echo "✅ app.js existe"       || echo "❌ app.js NO existe"
+          test -f index.html && echo "✅ index.html existe" || echo "❌ index.html NO existe"
+          test -f css/styles.css && echo "✅ styles.css existe" || echo "⚠️ styles.css no encontrado"
+          test -f js/app.js && echo "✅ app.js existe" || echo "⚠️ app.js no encontrado"
 
       - name: ✅ Frontend validado
         if: success()
