@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SchoolMS — Documento de Sustentación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --pink:#ff6b9d;--pink-dark:#c2185b;--purple:#c084fc;--blue:#60a5fa;
+      --text:#2d1b2e;--muted:#8b5a72;--faint:#c4a0b4;
+      --border:oklch(0.75 0.05 350 / 0.2);
+      --shadow:0 8px 32px oklch(0.7 0.08 350 / 0.14);
+      --radius:1rem;--radius-lg:1.5rem;--radius-xl:2rem;
+      --font-d:"Playfair Display",Georgia,serif;
+      --font-b:"Plus Jakarta Sans",system-ui,sans-serif;
+    }
+    html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+    body{font-family:var(--font-b);color:var(--text);background:linear-gradient(135deg,#fff0f9,#f8f0ff 40%,#f0f8ff 70%,#fff0f6);background-attachment:fixed;line-height:1.7}
+
+    /* BLOBS */
+    .blob-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+    .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:0.28;animation:bf 9s ease-in-out infinite}
+    .b1{width:700px;height:700px;background:radial-gradient(circle,#ffb3d9,#ff80c0);top:-250px;left:-150px;animation-delay:0s}
+    .b2{width:600px;height:600px;background:radial-gradient(circle,#e0b3ff,#c084fc);top:25%;right:-200px;animation-delay:-4s}
+    .b3{width:500px;height:500px;background:radial-gradient(circle,#b3e8ff,#7dd3fc);bottom:-150px;left:15%;animation-delay:-7s}
+    @keyframes bf{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-50px) scale(1.06)}}
+
+    /* LAYOUT */
+    .container{max-width:960px;margin:0 auto;padding:0 1.5rem}
+
+    /* HERO */
+    .hero{padding:5rem 0 3rem;text-align:center}
+    .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,0.7);border:1px solid var(--border);border-radius:9999px;padding:0.4rem 1.2rem;font-size:0.8rem;font-weight:700;color:var(--pink-dark);margin-bottom:1.5rem;backdrop-filter:blur(8px)}
+    .hero-title{font-family:var(--font-d);font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;line-height:1.15;margin-bottom:1rem;background:linear-gradient(135deg,#e84393,#9333ea,#2563eb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero-sub{font-size:1.1rem;color:var(--muted);max-width:55ch;margin:0 auto 2rem}
+    .hero-tags{display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center}
+    .tag{padding:0.35rem 1rem;border-radius:9999px;font-size:0.78rem;font-weight:600;border:1px solid}
+    .tag-pink{background:linear-gradient(135deg,#ffe0ef,#ffc2d4);color:#be185d;border-color:rgba(255,107,157,0.3)}
+    .tag-purple{background:linear-gradient(135deg,#f3e8ff,#e9d5ff);color:#7c3aed;border-color:rgba(192,132,252,0.3)}
+    .tag-blue{background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#1d4ed8;border-color:rgba(96,165,250,0.3)}
+    .tag-green{background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:#065f46;border-color:rgba(52,211,153,0.3)}
+
+    /* SECTIONS */
+    section{padding:3rem 0}
+    .section-label{font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:var(--faint);margin-bottom:0.5rem}
+    .section-title{font-family:var(--font-d);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:600;background:linear-gradient(135deg,#e84393,#9333ea);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1rem}
+    .section-desc{color:var(--muted);font-size:0.95rem;max-width:60ch;margin-bottom:2rem}
+
+    /* CARDS GRID */
+    .cards{display:grid;gap:1rem}
+    .cards-2{grid-template-columns:repeat(2,1fr)}
+    .cards-3{grid-template-columns:repeat(3,1fr)}
+    .card{background:rgba(255,255,255,0.72);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+    .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--cg,linear-gradient(90deg,#ff6b9d,#c084fc))}
+    .card:hover{transform:translateY(-4px);box-shadow:0 16px 48px oklch(0.7 0.08 350 / 0.2)}
+    .card-icon{font-size:2rem;margin-bottom:0.75rem}
+    .card-title{font-weight:700;font-size:1rem;color:var(--text);margin-bottom:0.4rem}
+    .card-body{font-size:0.875rem;color:var(--muted);line-height:1.6}
+    .card-eng{font-size:0.75rem;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.25rem}
+
+    /* GLOSARIO */
+    .glossary{display:grid;gap:0.75rem}
+    .glos-row{display:grid;grid-template-columns:160px 1fr;gap:1rem;align-items:start;padding:1rem 1.25rem;background:rgba(255,255,255,0.65);border:1px solid var(--border);border-radius:var(--radius);backdrop-filter:blur(10px);transition:background .2s}
+    .glos-row:hover{background:rgba(255,255,255,0.9)}
+    .glos-term{font-weight:800;font-size:0.9rem}
+    .glos-term small{display:block;font-weight:400;font-size:0.72rem;color:var(--faint);font-style:italic;margin-top:2px}
+    .glos-def{font-size:0.875rem;color:var(--muted);line-height:1.6}
+
+    /* ARQUITECTURA */
+    .arch-flow{display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin:1.5rem 0;padding:1.5rem;background:rgba(255,255,255,0.65);border:1px solid var(--border);border-radius:var(--radius-lg);backdrop-filter:blur(10px)}
+    .arch-box{padding:0.6rem 1.2rem;border-radius:var(--radius);font-size:0.85rem;font-weight:700;text-align:center;min-width:110px}
+    .arch-arrow{font-size:1.4rem;color:var(--faint);flex-shrink:0}
+    .ab-pink{background:linear-gradient(135deg,#ffe0ef,#ffc2d4);color:#be185d;border:1px solid rgba(255,107,157,0.3)}
+    .ab-purple{background:linear-gradient(135deg,#f3e8ff,#e9d5ff);color:#7c3aed;border:1px solid rgba(192,132,252,0.3)}
+    .ab-blue{background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#1d4ed8;border:1px solid rgba(96,165,250,0.3)}
+    .ab-green{background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:#065f46;border:1px solid rgba(52,211,153,0.3)}
+
+    /* ENDPOINTS TABLE */
+    .ep-table{width:100%;border-collapse:collapse;background:rgba(255,255,255,0.72);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow)}
+    .ep-table thead{background:linear-gradient(135deg,rgba(255,182,217,0.3),rgba(216,180,254,0.3))}
+    .ep-table th{padding:0.75rem 1rem;text-align:left;font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted)}
+    .ep-table td{padding:0.75rem 1rem;font-size:0.85rem;border-top:1px solid var(--border)}
+    .ep-table tr:hover td{background:rgba(255,107,157,0.04)}
+    .method{display:inline-flex;padding:2px 8px;border-radius:4px;font-size:0.72rem;font-weight:800;font-family:monospace}
+    .m-get{background:#dbeafe;color:#1d4ed8}.m-post{background:#d1fae5;color:#065f46}
+    .m-put{background:#fef3c7;color:#92400e}.m-del{background:#fee2e2;color:#991b1b}
+    code{background:rgba(255,107,157,0.1);color:#be185d;padding:1px 6px;border-radius:4px;font-size:0.82rem;font-family:monospace}
+
+    /* SOLID / NORMALIZACION */
+    .principle{display:flex;gap:1rem;padding:1.25rem;background:rgba(255,255,255,0.65);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:0.75rem;backdrop-filter:blur(10px);transition:background .2s}
+    .principle:hover{background:rgba(255,255,255,0.9)}
+    .principle-letter{width:48px;height:48px;border-radius:var(--radius);background:linear-gradient(135deg,#ff6b9d,#c084fc);color:white;font-family:var(--font-d);font-size:1.4rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px oklch(0.6 0.2 350 / 0.3)}
+    .principle-name{font-weight:700;font-size:0.9rem;color:var(--text);margin-bottom:0.2rem}
+    .principle-desc{font-size:0.83rem;color:var(--muted);line-height:1.5}
+
+    /* PREGUNTAS Y RESPUESTAS */
+    .qa-list{display:flex;flex-direction:column;gap:1rem}
+    .qa{border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:rgba(255,255,255,0.65);backdrop-filter:blur(10px)}
+    .qa-q{padding:1rem 1.25rem;font-weight:700;font-size:0.9rem;color:var(--pink-dark);cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none}
+    .qa-q:hover{background:rgba(255,107,157,0.06)}
+    .qa-a{padding:0 1.25rem 1rem;font-size:0.875rem;color:var(--muted);line-height:1.7;border-top:1px solid var(--border);display:none}
+    .qa.open .qa-a{display:block}
+    .qa-arrow{transition:transform .2s;font-size:0.8rem}
+    .qa.open .qa-arrow{transform:rotate(180deg)}
+
+    /* DOCKER */
+    .code-block{background:#1e1b2e;border-radius:var(--radius-lg);padding:1.5rem;margin:1rem 0;position:relative;overflow-x:auto}
+    .code-block pre{color:#f8f8f2;font-family:"Fira Code",monospace;font-size:0.82rem;line-height:1.7;white-space:pre}
+    .code-lang{position:absolute;top:0.75rem;right:1rem;font-size:0.7rem;color:#6272a4;font-weight:700;text-transform:uppercase}
+    .hl-k{color:#ff79c6}.hl-s{color:#f1fa8c}.hl-c{color:#6272a4;font-style:italic}.hl-v{color:#bd93f9}.hl-n{color:#50fa7b}
+
+    /* DIVIDER */
+    .divider{border:none;border-top:1px solid var(--border);margin:1rem 0}
+
+    /* FOOTER */
+    footer{text-align:center;padding:3rem 0 4rem;font-size:0.85rem;color:var(--faint)}
+    footer strong{color:var(--muted)}
+
+    /* RESPONSIVE */
+    @media(max-width:680px){
+      .cards-2,.cards-3{grid-template-columns:1fr}
+      .glos-row{grid-template-columns:1fr}
+      .arch-flow{flex-direction:column;align-items:flex-start}
+      .hero{padding:3rem 0 2rem}
+    }
+  </style>
+</head>
+<body>
+
+<div class="blob-bg">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+</div>
+
+<div class="container">
+
+  <!-- ====== HERO ====== -->
+  <div class="hero">
+    <div class="hero-badge">🌸 Documento de Sustentación</div>
+    <h1 class="hero-title">SchoolMS<br>Sistema de Gestión Académica</h1>
+    <p class="hero-sub">Sistema web para gestionar estudiantes, profesores y matrículas con arquitectura de tres capas y API REST.</p>
+    <div class="hero-tags">
+      <span class="tag tag-pink">PostgreSQL</span>
+      <span class="tag tag-purple">Spring Boot</span>
+      <span class="tag tag-blue">HTML / CSS / JS</span>
+      <span class="tag tag-green">Docker</span>
+      <span class="tag tag-pink">REST API</span>
+      <span class="tag tag-purple">SOLID</span>
+      <span class="tag tag-blue">3FN</span>
+      <span class="tag tag-green">CI/CD</span>
+    </div>
+  </div>
+
+  <!-- ====== 1. QUÉ ES EL SISTEMA ====== -->
+  <section id="que-es">
+    <div class="section-label">Sección 1</div>
+    <h2 class="section-title">¿Qué hace el sistema?</h2>
+    <p class="section-desc">SchoolMS es una aplicación web de tres capas que permite registrar y administrar la información académica básica de una institución educativa.</p>
+    <div class="cards cards-3">
+      <div class="card" style="--cg:linear-gradient(90deg,#ff6b9d,#ff9abb)">
+        <div class="card-icon">👩‍🎓</div>
+        <div class="card-title">Gestión de Estudiantes</div>
+        <div class="card-body">Crear, consultar, actualizar y eliminar estudiantes con nombre, email, grado y fecha de nacimiento.</div>
+      </div>
+      <div class="card" style="--cg:linear-gradient(90deg,#c084fc,#a855f7)">
+        <div class="card-icon">👨‍🏫</div>
+        <div class="card-title">Gestión de Profesores</div>
+        <div class="card-body">Registrar profesores con su materia, datos de contacto y vincularlos a matrículas.</div>
+      </div>
+      <div class="card" style="--cg:linear-gradient(90deg,#60a5fa,#3b82f6)">
+        <div class="card-icon">📋</div>
+        <div class="card-title">Gestión de Matrículas</div>
+        <div class="card-body">Asociar un estudiante con un profesor, registrar estado (activo/inactivo/completado) y nota.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== 2. ARQUITECTURA ====== -->
+  <section id="arquitectura">
+    <div class="section-label">Sección 2</div>
+    <h2 class="section-title">Arquitectura del Sistema</h2>
+    <p class="section-desc">El sistema sigue una arquitectura de tres capas separando responsabilidades claramente.</p>
+
+    <div class="arch-flow">
+      <div class="arch-box ab-blue">🖥️ Frontend<br><small style="font-weight:400;font-size:0.72rem">HTML/CSS/JS</small></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box ab-purple">⚙️ Backend<br><small style="font-weight:400;font-size:0.72rem">Spring Boot API</small></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box ab-green">🗄️ Base de Datos<br><small style="font-weight:400;font-size:0.72rem">PostgreSQL</small></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box ab-pink">🐳 Docker<br><small style="font-weight:400;font-size:0.72rem">Contenedor</small></div>
+    </div>
+
+    <div class="cards cards-2" style="margin-top:1rem">
+      <div class="card" style="--cg:linear-gradient(90deg,#c084fc,#a855f7)">
+        <div class="card-title">🗂️ Capas del Backend</div>
+        <div class="card-body" style="margin-top:0.5rem">
+          <strong>Controller</strong> → Recibe peticiones HTTP y devuelve respuestas JSON<br>
+          <strong>Service</strong> → Contiene la lógica de negocio<br>
+          <strong>Repository</strong> → Se comunica con la base de datos (JPA)<br>
+          <strong>Model/Entity</strong> → Representa las tablas de la BD<br>
+          <strong>DTO</strong> → Objetos de transferencia de datos (Request/Response)
+        </div>
+      </div>
+      <div class="card" style="--cg:linear-gradient(90deg,#60a5fa,#3b82f6)">
+        <div class="card-title">🔄 Flujo de una petición</div>
+        <div class="card-body" style="margin-top:0.5rem">
+          1. El usuario hace clic en "Crear Estudiante" en el frontend<br>
+          2. JavaScript hace un <code>POST /api/students</code> con JSON<br>
+          3. El Controller recibe y valida los datos<br>
+          4. El Service aplica la lógica y llama al Repository<br>
+          5. El Repository guarda en PostgreSQL<br>
+          6. Se devuelve la respuesta JSON al frontend
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== 3. BASE DE DATOS ====== -->
+  <section id="base-de-datos">
+    <div class="section-label">Sección 3</div>
+    <h2 class="section-title">Base de Datos</h2>
+    <p class="section-desc">El modelo relacional tiene 3 entidades normalizadas hasta Tercera Forma Normal (3FN) para evitar redundancia sin sacrificar rendimiento.</p>
+
+    <div class="cards cards-3">
+      <div class="card" style="--cg:linear-gradient(90deg,#ff6b9d,#ff9abb)">
+        <div class="card-title">📦 Tabla: students</div>
+        <div class="card-body" style="margin-top:0.5rem">
+          <code>id</code> — Clave primaria (PK)<br>
+          <code>name</code> — Nombre completo<br>
+          <code>email</code> — Correo único (UNIQUE)<br>
+          <code>grade</code> — Grado académico<br>
+          <code>birth_date</code> — Fecha de nacimiento<br>
+          <code>created_at</code> — Fecha de registro
+        </div>
+      </div>
+      <div class="card" style="--cg:linear-gradient(90deg,#c084fc,#a855f7)">
+        <div class="card-title">📦 Tabla: teachers</div>
+        <div class="card-body" style="margin-top:0.5rem">
+          <code>id</code> — Clave primaria (PK)<br>
+          <code>name</code> — Nombre completo<br>
+          <code>email</code> — Correo único (UNIQUE)<br>
+          <code>subject</code> — Materia que imparte<br>
+          <code>phone</code> — Teléfono de contacto<br>
+          <code>created_at</code> — Fecha de registro
+        </div>
+      </div>
+      <div class="card" style="--cg:linear-gradient(90deg,#60a5fa,#3b82f6)">
+        <div class="card-title">📦 Tabla: enrollments</div>
+        <div class="card-body" style="margin-top:0.5rem">
+          <code>id</code> — Clave primaria (PK)<br>
+          <code>student_id</code> — FK → students<br>
+          <code>teacher_id</code> — FK → teachers<br>
+          <code>status</code> — active / inactive / completed<br>
+          <code>grade_score</code> — Nota (0.0 – 5.0)<br>
+          <code>enrolled_at</code> — Fecha de matrícula
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:1.5rem">
+      <div class="card" style="--cg:linear-gradient(90deg,#34d399,#10b981)">
+        <div class="card-title">🔗 Relaciones entre tablas</div>
+        <div class="card-body" style="margin-top:0.5rem">
+          • Un <strong>estudiante</strong> puede tener <strong>muchas matrículas</strong> (1 : N)<br>
+          • Un <strong>profesor</strong> puede tener <strong>muchas matrículas</strong> (1 : N)<br>
+          • Una <strong>matrícula</strong> pertenece exactamente a 1 estudiante y 1 profesor<br>
+          • La combinación <code>(student_id, teacher_id)</code> es UNIQUE → no se puede matricular al mismo estudiante dos veces con el mismo profesor
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== 4. ENDPOINTS ====== -->
+  <section id="endpoints">
+    <div class="section-label">Sección 4</div>
+    <h2 class="section-title">Endpoints de la API</h2>
+    <p class="section-desc">La API expone 15 endpoints REST organizados por entidad. Cada endpoint sigue las convenciones HTTP estándar.</p>
+
+    <table class="ep-table">
+      <thead>
+        <tr><th>Método</th><th>Ruta</th><th>Qué hace</th><th>Entidad</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="method m-post">POST</span></td><td><code>/api/students</code></td><td>Crear un estudiante</td><td><span class="tag tag-pink" style="font-size:0.72rem">Students</span></td></tr>
+        <tr><td><span class="method m-get">GET</span></td><td><code>/api/students</code></td><td>Listar todos los estudiantes</td><td><span class="tag tag-pink" style="font-size:0.72rem">Students</span></td></tr>
+        <tr><td><span class="method m-get">GET</span></td><td><code>/api/students/{id}</code></td><td>Obtener un estudiante por ID</td><td><span class="tag tag-pink" style="font-size:0.72rem">Students</span></td></tr>
+        <tr><td><span class="method m-put">PUT</span></td><td><code>/api/students/{id}</code></td><td>Actualizar un estudiante</td><td><span class="tag tag-pink" style="font-size:0.72rem">Students</span></td></tr>
+        <tr><td><span class="method m-del">DELETE</span></td><td><code>/api/students/{id}</code></td><td>Eliminar un estudiante</td><td><span class="tag tag-pink" style="font-size:0.72rem">Students</span></td></tr>
+        <tr><td><span class="method m-post">POST</span></td><td><code>/api/teachers</code></td><td>Crear un profesor</td><td><span class="tag tag-purple" style="font-size:0.72rem">Teachers</span></td></tr>
+        <tr><td><span class="method m-get">GET</span></td><td><code>/api/teachers</code></td><td>Listar todos los profesores</td><td><span class="tag tag-purple" style="font-size:0.72rem">Teachers</span></td></tr>
+        <tr><td><span class="method m-get">GET</span></td><td><code>/api/teachers/{id}</code></td><td>Obtener un profesor por ID</td><td><span class="tag tag-purple" style="font-size:0.72rem">Teachers</span></td></tr>
+        <tr><td><span class="method m-put">PUT</span></td><td><code>/api/teachers/{id}</code></td><td>Actualizar un profesor</td><td><span class="tag tag-purple" style="font-size:0.72rem">Teachers</span></td></tr>
+        <tr><td><span class="method m-del">DELETE</span></td><td><code>/api/teachers/{id}</code></td><td>Eliminar un profesor</td><td><span class="tag tag-purple" style="font-size:0.72rem">Teachers</span></td></tr>
+        <tr><td><span class="method m-post">POST</span></td><td><code>/api/enrollments</code></td><td>Crear una matrícula</td><td><span class="tag tag-blue" style="font-size:0.72rem">Enrollments</span></td></tr>
+        <tr><td><span class="method m-get">GET</span></td><td><code>/api/enrollments</code></td><td>Listar todas las matrículas</td><td><span class="tag tag-blue" style="font-size:0.72rem">Enrollments</span></td></tr>
+        <tr><td><span class="method m-get">GET</span></td><td><code>/api/enrollments/{id}</code></td><td>Obtener una matrícula por ID</td><td><span class="tag tag-blue" style="font-size:0.72rem">Enrollments</span></td></tr>
+        <tr><td><span class="method m-put">PUT</span></td><td><code>/api/enrollments/{id}</code></td><td>Actualizar una matrícula</td><td><span class="tag tag-blue" style="font-size:0.72rem">Enrollments</span></td></tr>
+        <tr><td><span class="method m-del">DELETE</span></td><td><code>/api/enrollments/{id}</code></td><td>Eliminar una matrícula</td><td><span class="tag tag-blue" style="font-size:0.72rem">Enrollments</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ====== 5. GLOSARIO ====== -->
+  <section id="glosario">
+    <div class="section-label">Sección 5</div>
+    <h2 class="section-title">Glosario de Términos Técnicos</h2>
+    <p class="section-desc">Términos en inglés usados en el proyecto con su significado, pronunciación y explicación simple.</p>
+
+    <div class="glossary">
+      <div class="glos-row"><div class="glos-term">API<small>Pronunciar: "ei-pi-ai"</small></div><div class="glos-def"><strong>Application Programming Interface.</strong> Interfaz que permite que dos programas se comuniquen. En este proyecto: el backend expone una API que el frontend consume para pedir o enviar datos.</div></div>
+      <div class="glos-row"><div class="glos-term">REST<small>Pronunciar: "rest"</small></div><div class="glos-def"><strong>Representational State Transfer.</strong> Estilo de arquitectura para APIs. Usa los métodos HTTP (GET, POST, PUT, DELETE) para operar sobre recursos identificados por URLs.</div></div>
+      <div class="glos-row"><div class="glos-term">CRUD<small>Pronunciar: "crud"</small></div><div class="glos-def"><strong>Create, Read, Update, Delete.</strong> Las 4 operaciones básicas sobre datos. En español: Crear, Leer, Actualizar, Eliminar. Todo sistema de gestión de datos implementa CRUD.</div></div>
+      <div class="glos-row"><div class="glos-term">Endpoint<small>Pronunciar: "énd-point"</small></div><div class="glos-def"><strong>Punto de acceso de la API.</strong> Es una URL específica del backend que responde a un tipo de petición. Ejemplo: <code>GET /api/students</code> es un endpoint que devuelve todos los estudiantes.</div></div>
+      <div class="glos-row"><div class="glos-term">Student<small>Pronunciar: "stiúdent"</small></div><div class="glos-def"><strong>Estudiante.</strong> Entidad principal del sistema que representa a una persona matriculada. En la base de datos corresponde a la tabla <code>students</code>.</div></div>
+      <div class="glos-row"><div class="glos-term">Teacher<small>Pronunciar: "tíicher"</small></div><div class="glos-def"><strong>Profesor.</strong> Entidad que representa a un docente con una materia asignada. Tabla <code>teachers</code> en la base de datos.</div></div>
+      <div class="glos-row"><div class="glos-term">Enrollment<small>Pronunciar: "enróulment"</small></div><div class="glos-def"><strong>Matrícula.</strong> Entidad que vincula a un estudiante con un profesor. Tabla <code>enrollments</code>. Registra estado y nota.</div></div>
+      <div class="glos-row"><div class="glos-term">Docker<small>Pronunciar: "dóker"</small></div><div class="glos-def"><strong>Plataforma de contenedores.</strong> Permite empaquetar una aplicación con todas sus dependencias para que corra igual en cualquier computador sin instalar nada extra.</div></div>
+      <div class="glos-row"><div class="glos-term">Container<small>Pronunciar: "kontéiner"</small></div><div class="glos-def"><strong>Contenedor.</strong> Unidad de software empaquetada con todo lo que necesita para correr. Similar a una máquina virtual pero más ligero. El proyecto corre PostgreSQL en un contenedor.</div></div>
+      <div class="glos-row"><div class="glos-term">Volume<small>Pronunciar: "vólium"</small></div><div class="glos-def"><strong>Volumen Docker.</strong> Mecanismo para que los datos de un contenedor persistan aunque se apague. Sin volumen, al parar el contenedor se pierden todos los datos de la base de datos.</div></div>
+      <div class="glos-row"><div class="glos-term">Schema / DDL<small>Pronunciar: "skíma / di-di-el"</small></div><div class="glos-def"><strong>Esquema / Data Definition Language.</strong> El archivo <code>.ddl</code> contiene los comandos SQL para crear la estructura de las tablas (<code>CREATE TABLE</code>).</div></div>
+      <div class="glos-row"><div class="glos-term">DML<small>Pronunciar: "di-em-el"</small></div><div class="glos-def"><strong>Data Manipulation Language.</strong> El archivo <code>.dml</code> contiene los comandos para insertar datos iniciales (<code>INSERT INTO</code>).</div></div>
+      <div class="glos-row"><div class="glos-term">Foreign Key (FK)<small>Pronunciar: "fóren ki"</small></div><div class="glos-def"><strong>Clave foránea.</strong> Campo que referencia la clave primaria de otra tabla. En <code>enrollments</code>, <code>student_id</code> es FK que apunta a <code>students.id</code>.</div></div>
+      <div class="glos-row"><div class="glos-term">DTO<small>Pronunciar: "di-ti-ou"</small></div><div class="glos-def"><strong>Data Transfer Object.</strong> Objeto que se usa para transferir datos entre capas. En Spring Boot: <code>StudentRequest</code> (lo que llega) y <code>StudentResponse</code> (lo que se devuelve).</div></div>
+      <div class="glos-row"><div class="glos-term">JSON<small>Pronunciar: "yéison"</small></div><div class="glos-def"><strong>JavaScript Object Notation.</strong> Formato de texto para intercambiar datos. El frontend envía datos al backend en JSON y el backend responde en JSON.</div></div>
+      <div class="glos-row"><div class="glos-term">HTTP Methods<small>Pronunciar: "éich-ti-pi méthods"</small></div><div class="glos-def"><strong>Métodos HTTP.</strong> GET (leer), POST (crear), PUT (actualizar), DELETE (eliminar). Definen qué operación se hace sobre un recurso de la API.</div></div>
+      <div class="glos-row"><div class="glos-term">CORS<small>Pronunciar: "cors"</small></div><div class="glos-def"><strong>Cross-Origin Resource Sharing.</strong> Política de seguridad del navegador que bloquea peticiones entre dominios diferentes. Se configura en el backend con <code>@CrossOrigin</code> para que el frontend pueda consumir la API.</div></div>
+      <div class="glos-row"><div class="glos-term">CI/CD<small>Pronunciar: "si-ai / si-di"</small></div><div class="glos-def"><strong>Continuous Integration / Continuous Delivery.</strong> Proceso automático que compila, prueba y despliega el código cada vez que se hace un commit. En el proyecto se usa GitHub Actions.</div></div>
+      <div class="glos-row"><div class="glos-term">3FN / 3NF<small>Pronunciar: "tercera forma normal"</small></div><div class="glos-def"><strong>Tercera Forma Normal.</strong> Nivel de normalización de bases de datos. Garantiza que no hay datos duplicados y que cada columna depende únicamente de la clave primaria.</div></div>
+    </div>
+  </section>
+
+  <!-- ====== 6. PRINCIPIOS SOLID ====== -->
+  <section id="solid">
+    <div class="section-label">Sección 6</div>
+    <h2 class="section-title">Principios SOLID aplicados</h2>
+    <p class="section-desc">El backend aplica los principios SOLID para mantener el código organizado, mantenible y extensible.</p>
+
+    <div class="principle">
+      <div class="principle-letter">S</div>
+      <div><div class="principle-name">Single Responsibility — Responsabilidad Única</div><div class="principle-desc">Cada clase hace una sola cosa. El <strong>Controller</strong> solo maneja HTTP, el <strong>Service</strong> solo tiene lógica de negocio y el <strong>Repository</strong> solo accede a la base de datos. Ninguna clase mezcla responsabilidades.</div></div>
+    </div>
+    <div class="principle">
+      <div class="principle-letter">O</div>
+      <div><div class="principle-name">Open/Closed — Abierto/Cerrado</div><div class="principle-desc">El código está abierto para extenderse pero cerrado para modificarse. Si se agrega una nueva entidad (ej: <code>Course</code>), se crean nuevas clases sin modificar las existentes.</div></div>
+    </div>
+    <div class="principle">
+      <div class="principle-letter">L</div>
+      <div><div class="principle-name">Liskov Substitution — Sustitución de Liskov</div><div class="principle-desc">Las interfaces del Service pueden ser implementadas por diferentes clases sin romper el sistema. <code>StudentServiceImpl</code> implementa <code>StudentService</code> y puede ser reemplazada sin afectar el Controller.</div></div>
+    </div>
+    <div class="principle">
+      <div class="principle-letter">I</div>
+      <div><div class="principle-name">Interface Segregation — Segregación de Interfaces</div><div class="principle-desc">Cada interfaz de servicio define solo los métodos que necesita. <code>StudentService</code> solo declara métodos de estudiantes, no mezcla métodos de profesores o matrículas.</div></div>
+    </div>
+    <div class="principle">
+      <div class="principle-letter">D</div>
+      <div><div class="principle-name">Dependency Inversion — Inversión de Dependencias</div><div class="principle-desc">Las clases dependen de abstracciones (interfaces), no de implementaciones concretas. Spring Boot inyecta las dependencias automáticamente con <code>@Autowired</code> / constructor injection.</div></div>
+    </div>
+  </section>
+
+  <!-- ====== 7. NORMALIZACIÓN ====== -->
+  <section id="normalizacion">
+    <div class="section-label">Sección 7</div>
+    <h2 class="section-title">Normalización de la Base de Datos</h2>
+    <p class="section-desc">El modelo de datos aplica las tres primeras formas normales para garantizar integridad sin afectar rendimiento.</p>
+
+    <div class="cards cards-3">
+      <div class="card" style="--cg:linear-gradient(90deg,#ff6b9d,#ff9abb)">
+        <div class="card-icon">1️⃣</div>
+        <div class="card-title">Primera Forma Normal (1FN)</div>
+        <div class="card-body">Cada columna tiene un solo valor atómico. No hay columnas con listas o grupos repetidos. Ejemplo: <code>name</code> guarda solo un nombre, no varios.</div>
+      </div>
+      <div class="card" style="--cg:linear-gradient(90deg,#c084fc,#a855f7)">
+        <div class="card-icon">2️⃣</div>
+        <div class="card-title">Segunda Forma Normal (2FN)</div>
+        <div class="card-body">Todos los atributos dependen de la clave primaria completa. En <code>enrollments</code>, el campo <code>status</code> depende del ID de la matrícula, no del estudiante ni del profesor por separado.</div>
+      </div>
+      <div class="card" style="--cg:linear-gradient(90deg,#60a5fa,#3b82f6)">
+        <div class="card-icon">3️⃣</div>
+        <div class="card-title">Tercera Forma Normal (3FN)</div>
+        <div class="card-body">No hay dependencias transitivas. El nombre del estudiante no está en la tabla <code>enrollments</code> sino en <code>students</code>. Se accede mediante JOIN o FK para no duplicar datos.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== 8. DOCKER ====== -->
+  <section id="docker">
+    <div class="section-label">Sección 8</div>
+    <h2 class="section-title">Configuración Docker</h2>
+    <p class="section-desc">La base de datos corre en un contenedor Docker que se levanta automáticamente con tablas y datos iniciales.</p>
+
+    <div class="card" style="--cg:linear-gradient(90deg,#60a5fa,#3b82f6);margin-bottom:1rem">
+      <div class="card-title">🐳 ¿Por qué Docker?</div>
+      <div class="card-body" style="margin-top:0.5rem">
+        Sin Docker cada persona tendría que instalar PostgreSQL manualmente con la misma versión y configuración. Con Docker, solo se ejecuta <code>docker-compose up</code> y el entorno queda listo en segundos, igual en cualquier computador.
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-lang">docker-compose.yml</div>
+      <pre><span class="hl-k">version</span>: <span class="hl-s">'3.8'</span>
+<span class="hl-k">services</span>:
+  <span class="hl-n">postgres</span>:
+    <span class="hl-k">image</span>: <span class="hl-s">postgres:15</span>
+    <span class="hl-k">container_name</span>: <span class="hl-s">schoolms-db</span>
+    <span class="hl-k">environment</span>:
+      POSTGRES_DB: <span class="hl-s">schoolms</span>
+      POSTGRES_USER: <span class="hl-s">admin</span>
+      POSTGRES_PASSWORD: <span class="hl-s">admin123</span>
+    <span class="hl-k">ports</span>:
+      - <span class="hl-s">"5433:5432"</span>   <span class="hl-c"># Puerto 5433 en tu máquina → 5432 en el contenedor</span>
+    <span class="hl-k">volumes</span>:
+      - <span class="hl-s">pgdata:/var/lib/postgresql/data</span>   <span class="hl-c"># Persistencia de datos</span>
+      - <span class="hl-s">./schema.ddl:/docker-entrypoint-initdb.d/1-schema.sql</span>
+      - <span class="hl-s">./data.dml:/docker-entrypoint-initdb.d/2-data.sql</span>
+
+<span class="hl-k">volumes</span>:
+  <span class="hl-n">pgdata</span>:</pre>
+    </div>
+  </section>
+
+  <!-- ====== 9. PREGUNTAS DE SUSTENTACIÓN ====== -->
+  <section id="preguntas">
+    <div class="section-label">Sección 9</div>
+    <h2 class="section-title">Preguntas Frecuentes del Profe</h2>
+    <p class="section-desc">Preguntas que probablemente te haga en la sustentación, con respuestas listas para dar.</p>
+
+    <div class="qa-list">
+      <div class="qa" onclick="toggleQA(this)">
+        <div class="qa-q">¿Qué es un endpoint y pon un ejemplo de tu proyecto? <span class="qa-arrow">▼</span></div>
+        <div class="qa-a">Un endpoint es una URL específica del backend que responde a un tipo de petición HTTP. En mi proyecto, <code>POST /api/students</code> es un endpoint que recibe un JSON con los datos de un estudiante nuevo y lo guarda en la base de datos. Otro ejemplo: <code>GET /api/enrollments</code> devuelve la lista de todas las matrículas registradas.</div>
+      </div>
+      <div class="qa" onclick="toggleQA(this)">
+        <div class="qa-q">¿Por qué usaste PostgreSQL y no MySQL? <span class="qa-arrow">▼</span></div>
+        <div class="qa-a">PostgreSQL es más robusto para manejar restricciones de integridad como la constraint UNIQUE compuesta en enrollments. Además el profe lo pidió específicamente y Docker facilita levantarlo sin instalación. Ambas son relacionales y usan SQL estándar, la diferencia principal es que PostgreSQL soporta tipos de datos más avanzados y tiene mejor manejo de concurrencia.</div>
+      </div>
+      <div class="qa" onclick="toggleQA(this)">
+        <div class="qa-q">¿Qué significa el error de "duplicate key" que salió en enrollments? <span class="qa-arrow">▼</span></div>
+        <div class="qa-a">La tabla enrollments tiene una restricción UNIQUE compuesta sobre (student_id, teacher_id). Eso significa que el mismo estudiante no puede tener dos matrículas con el mismo profesor. Cuando intenté insertar el mismo par, PostgreSQL lanzó el error 23505 (duplicate key violation). La solución es usar combinaciones diferentes de estudiante y profesor.</div>
+      </div>
+      <div class="qa" onclick="toggleQA(this)">
+        <div class="qa-q">¿Qué es CRUD y dónde lo aplicaste? <span class="qa-arrow">▼</span></div>
+        <div class="qa-a">CRUD son las 4 operaciones básicas: Create (crear), Read (leer), Update (actualizar), Delete (eliminar). En mi proyecto lo apliqué en las 3 entidades. Por ejemplo para Students: POST /api/students (crear), GET /api/students (leer todos), GET /api/students/1 (leer uno), PUT /api/students/1 (actualizar), DELETE /api/students/1 (eliminar). Son 5 endpoints por entidad, 15 en total.</div>
+      </div>
+      <div class="qa" onclick="toggleQA(this)">
+        <div class="qa-q">¿Qué hace el docker-compose.yml? <span class="qa-arrow">▼</span></div>
+        <div class="qa-a">Define y levanta el contenedor de PostgreSQL automáticamente. Configura el nombre de la base de datos, usuario y contraseña, el puerto (5433 en mi máquina apuntando al 5432 del contenedor), un volumen para que los datos persistan aunque se reinicie el contenedor, y los scripts SQL que se ejecutan automáticamente al crear el contenedor para crear las tablas e insertar los datos iniciales.</div>
+      </div>
+      <div class="qa" onclick="toggleQA(this)">
+        <div class="qa-q">¿Qué es la normalización y hasta qué forma normal llegaste? <span class="qa-arrow">▼</span></div>
+        <div class="qa-a">La normalización es el proceso de organizar las tablas para evitar redundancia y dependencias anómalas. Llegué hasta 3FN (Tercera Forma Normal): en 1FN cada campo tiene un solo valor atómico; en 2FN todos los atributos dependen de la clave primaria completa; en 3FN no hay dependencias transitivas. Por ejemplo el nombre del estudiante no está duplicado en enrollments sino solo su ID como clave foránea.</div>
+      </div>
+      <div class="qa" onclick="toggleQA(this)">
+        <div class="qa-q">¿Cuál principio SOLID aplicaste más claramente? <span class="qa-arrow">▼</span></div>
+        <div class="qa-a">El más evidente es S — Single Responsibility. Cada clase tiene una sola razón para cambiar: el Controller solo maneja HTTP y respuestas, el Service solo tiene lógica de negocio (validaciones, reglas), el Repository solo se comunica con la base de datos. Si necesito cambiar cómo se validan los datos, solo toco el Service sin tocar el Controller ni el Repository.</div>
+      </div>
+      <div class="qa" onclick="toggleQA(this)">
+        <div class="qa-q">¿Qué es un volumen en Docker y por qué lo usaste? <span class="qa-arrow">▼</span></div>
+        <div class="qa-a">Un volumen es un mecanismo de Docker para persistir datos fuera del ciclo de vida del contenedor. Sin él, cada vez que hago docker-compose down la base de datos queda vacía. Con el volumen pgdata, los datos sobreviven aunque se apague o reinicie el contenedor. Es como un disco externo conectado al contenedor.</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+  <footer>
+    <p>Desarrollado por <strong>SchoolMS Team</strong> · Arquitectura de Software · 2026</p>
+    <p style="margin-top:0.5rem">Spring Boot · PostgreSQL · Docker · HTML/CSS/JS</p>
+  </footer>
+
+</div>
+
+<script>
+function toggleQA(el) {
+  el.classList.toggle('open');
+}
+</script>
+</body>
+</html>

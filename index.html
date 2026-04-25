@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SchoolMS — Sistema Académico</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..800&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- FONDO ANIMADO -->
+  <div class="blob-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+  </div>
+
+  <div class="app">
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar">
+
+      <!-- Logo -->
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+               stroke="white" stroke-width="2.5">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="logo-text">SchoolMS</div>
+          <div class="logo-sub">Sistema Académico</div>
+        </div>
+      </div>
+
+      <!-- Navegación -->
+      <nav>
+        <div class="nav-section">General</div>
+        <button class="nav-btn active" onclick="showSection('dashboard', this)">
+          <div class="nav-icon">🏠</div> Inicio
+        </button>
+
+        <div class="nav-section">Gestión</div>
+        <button class="nav-btn" onclick="showSection('students', this)">
+          <div class="nav-icon">👩‍🎓</div> Estudiantes
+        </button>
+        <button class="nav-btn" onclick="showSection('teachers', this)">
+          <div class="nav-icon">👨‍🏫</div> Profesores
+        </button>
+        <button class="nav-btn" onclick="showSection('enrollments', this)">
+          <div class="nav-icon">📋</div> Matrículas
+        </button>
+      </nav>
+
+      <!-- Footer del sidebar -->
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>Backend conectado<br>
+        <span>localhost:8080</span>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN ==================== -->
+    <main class="main">
+
+      <!-- STATS -->
+      <div class="stats-grid">
+        <div class="stat-card pink">
+          <div class="stat-icon">👩‍🎓</div>
+          <div class="stat-label">Estudiantes</div>
+          <div class="stat-value" id="stat-s">–</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-icon">👨‍🏫</div>
+          <div class="stat-label">Profesores</div>
+          <div class="stat-value" id="stat-t">–</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-icon">📋</div>
+          <div class="stat-label">Matrículas</div>
+          <div class="stat-value" id="stat-e">–</div>
+        </div>
+      </div>
+
+      <!-- ==================== DASHBOARD ==================== -->
+      <div class="section-card active" id="dashboard" style="display:flex;flex-direction:column">
+        <div class="welcome-banner">
+          <div class="welcome-title">¡Bienvenido al Sistema Académico!</div>
+          <div class="welcome-text">Gestiona estudiantes, profesores y matrículas desde un solo lugar. Selecciona una sección del menú para comenzar.</div>
+        </div>
+        <div class="quick-actions">
+          <button class="quick-btn" onclick="showSection('students', document.querySelectorAll('.nav-btn')[1])">
+            <div class="quick-btn-icon">👩‍🎓</div>
+            <div class="quick-btn-label">Nuevo Estudiante</div>
+            <div class="quick-btn-desc">Registrar un estudiante</div>
+          </button>
+          <button class="quick-btn" onclick="showSection('teachers', document.querySelectorAll('.nav-btn')[2])">
+            <div class="quick-btn-icon">👨‍🏫</div>
+            <div class="quick-btn-label">Nuevo Profesor</div>
+            <div class="quick-btn-desc">Registrar un profesor</div>
+          </button>
+          <button class="quick-btn" onclick="showSection('enrollments', document.querySelectorAll('.nav-btn')[3]); loadStudentOptions(); loadTeacherOptions()">
+            <div class="quick-btn-icon">📋</div>
+            <div class="quick-btn-label">Nueva Matrícula</div>
+            <div class="quick-btn-desc">Crear una matrícula</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== STUDENTS ==================== -->
+      <div class="section-card" id="students">
+        <div class="card-header">
+          <div class="card-title">
+            <div class="card-title-icon">👩‍🎓</div>
+            Estudiantes
+          </div>
+        </div>
+
+        <div class="tab-bar">
+          <button class="tab active" onclick="stab('students','sf',this)">+ Crear</button>
+          <button class="tab" onclick="stab('students','sl',this); loadStudents()">📋 Lista</button>
+        </div>
+
+        <!-- Formulario -->
+        <div id="sf" class="form-body">
+          <form onsubmit="createStudent(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Nombre completo <span>*</span></label>
+                <input id="sn" type="text" placeholder="Ej: Ana García" required>
+              </div>
+              <div class="form-group">
+                <label>Email <span>*</span></label>
+                <input id="se" type="email" placeholder="ana@correo.com" required>
+              </div>
+              <div class="form-group">
+                <label>Grado <span>*</span></label>
+                <input id="sg" type="text" placeholder="Ej: 10A" required>
+              </div>
+              <div class="form-group">
+                <label>Fecha de nacimiento</label>
+                <input id="sb" type="date">
+              </div>
+            </div>
+            <div class="form-actions" style="padding-top:1.5rem">
+              <button type="submit" class="btn btn-primary" id="bcs">
+                <div class="spinner"></div>
+                <span class="btn-text">✨ Crear Estudiante</span>
+              </button>
+              <button type="button" class="btn btn-ghost" onclick="this.closest('form').reset()">Limpiar</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Lista -->
+        <div id="sl" style="display:none">
+          <div class="table-section">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>ID</th><th>Nombre</th><th>Email</th><th>Grado</th><th>Acciones</th></tr>
+                </thead>
+                <tbody id="stbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TEACHERS ==================== -->
+      <div class="section-card" id="teachers">
+        <div class="card-header">
+          <div class="card-title">
+            <div class="card-title-icon">👨‍🏫</div>
+            Profesores
+          </div>
+        </div>
+
+        <div class="tab-bar">
+          <button class="tab active" onclick="stab('teachers','tf',this)">+ Crear</button>
+          <button class="tab" onclick="stab('teachers','tl',this); loadTeachers()">📋 Lista</button>
+        </div>
+
+        <!-- Formulario -->
+        <div id="tf" class="form-body">
+          <form onsubmit="createTeacher(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Nombre completo <span>*</span></label>
+                <input id="tn" type="text" placeholder="Ej: Carlos Pérez" required>
+              </div>
+              <div class="form-group">
+                <label>Email <span>*</span></label>
+                <input id="te" type="email" placeholder="carlos@correo.com" required>
+              </div>
+              <div class="form-group">
+                <label>Materia <span>*</span></label>
+                <input id="ts" type="text" placeholder="Ej: Matemáticas" required>
+              </div>
+              <div class="form-group">
+                <label>Teléfono</label>
+                <input id="tp" type="tel" placeholder="3001234567">
+              </div>
+            </div>
+            <div class="form-actions" style="padding-top:1.5rem">
+              <button type="submit" class="btn btn-primary" id="bct">
+                <div class="spinner"></div>
+                <span class="btn-text">✨ Crear Profesor</span>
+              </button>
+              <button type="button" class="btn btn-ghost" onclick="this.closest('form').reset()">Limpiar</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Lista -->
+        <div id="tl" style="display:none">
+          <div class="table-section">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>ID</th><th>Nombre</th><th>Email</th><th>Materia</th><th>Teléfono</th><th>Acciones</th></tr>
+                </thead>
+                <tbody id="ttbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== ENROLLMENTS ==================== -->
+      <div class="section-card" id="enrollments">
+        <div class="card-header">
+          <div class="card-title">
+            <div class="card-title-icon">📋</div>
+            Matrículas
+          </div>
+        </div>
+
+        <div class="tab-bar">
+          <button class="tab active" onclick="stab('enrollments','ef',this)">+ Crear</button>
+          <button class="tab" onclick="stab('enrollments','el',this); loadEnrollments()">📋 Lista</button>
+        </div>
+
+        <!-- Formulario -->
+        <div id="ef" class="form-body">
+          <form onsubmit="createEnrollment(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Estudiante <span>*</span></label>
+                <select id="estu" required>
+                  <option value="">Selecciona un estudiante...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Profesor <span>*</span></label>
+                <select id="etch" required>
+                  <option value="">Selecciona un profesor...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Estado</label>
+                <select id="est">
+                  <option value="active">Activo</option>
+                  <option value="inactive">Inactivo</option>
+                  <option value="completed">Completado</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Nota</label>
+                <input id="egr" type="number" step="0.1" min="0" max="5" placeholder="0.0 – 5.0">
+              </div>
+            </div>
+            <div class="form-actions" style="padding-top:1.5rem">
+              <button type="submit" class="btn btn-primary" id="bce">
+                <div class="spinner"></div>
+                <span class="btn-text">✨ Crear Matrícula</span>
+              </button>
+              <button type="button" class="btn btn-ghost" onclick="this.closest('form').reset()">Limpiar</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Lista -->
+        <div id="el" style="display:none">
+          <div class="table-section">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>ID</th><th>Estudiante</th><th>Profesor</th><th>Estado</th><th>Nota</th><th>Acciones</th></tr>
+                </thead>
+                <tbody id="etbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toasts"></div>
+
+  <!-- JavaScript -->
+  <script src="js/app.js"></script>
+</body>
+</html>
